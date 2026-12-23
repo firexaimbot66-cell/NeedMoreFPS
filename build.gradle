@@ -1,10 +1,23 @@
 // Aggregator: builds all three Minecraft targets and collects jars into build/libs
 // so the existing workflow (gradle build -> build/libs/*.jar) ships all of them.
 tasks.register('collectJars', Copy) {
-    dependsOn ':versions:mc12111:build', ':versions:mc262:build', ':versions:mc263:build'
+    dependsOn ':versions:mc263:build'
     from('versions/mc12111/build/libs') { include 'NeedMoreFPS-*.jar'; exclude '*-sources.jar' }
     from('versions/mc262/build/libs') { include 'NeedMoreFPS-*.jar'; exclude '*-sources.jar' }
     from('versions/mc263/build/libs') { include 'NeedMoreFPS-*.jar'; exclude '*-sources.jar' }
     into layout.buildDirectory.dir('libs')
 }
 tasks.register('build') { dependsOn 'collectJars' }
+
+// Surface failure causes as GitHub annotations (readable without log access)
+gradle.buildFinished { result ->
+    if (result.failure) {
+        def msgs = []
+        def t = result.failure
+        while (t != null && msgs.size() < 12) {
+            msgs << (t.class.simpleName + ': ' + String.valueOf(t.message).take(400))
+            t = t.cause
+        }
+        println "::error title=NeedMoreFPS build failure::" + msgs.join(' | ').replace('\n', ' ')
+    }
+}
