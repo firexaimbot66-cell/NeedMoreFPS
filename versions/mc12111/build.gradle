@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.13.6'
+    id 'fabric-loom' version '1.13.6'
 }
 version = '1.0.0'
 group = 'com.aeroshide'
