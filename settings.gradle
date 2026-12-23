@@ -1,9 +1,8 @@
 pluginManagement {
     repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
-        }
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
         gradlePluginPortal()
     }
 }
+rootProject.name = 'NeedMoreFPS'
+include 'versions:mc12111', 'versions:mc262', 'versions:mc263'

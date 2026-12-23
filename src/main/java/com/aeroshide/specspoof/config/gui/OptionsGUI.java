@@ -1,6 +1,5 @@
 package com.aeroshide.specspoof.config.gui;
 
-import com.aeroshide.rose_bush.gui.IntFieldWidget;
 import com.aeroshide.specspoof.SpecSpoofClient;
 import com.aeroshide.specspoof.config.DataHolder;
 
@@ -28,7 +27,7 @@ public class OptionsGUI extends Screen {
     private AbstractSliderButton thresholdSlider;
 
     // Page 1: the 5 realistic-FPS condition values
-    private final IntFieldWidget[] fpsFields = new IntFieldWidget[5];
+    private final EditBox[] fpsFields = new EditBox[5];
     private final Button[] fpsResetButtons = new Button[5];
     private static final String[] FPS_KEYS = {
             "needmorefps.fpsPeak", "needmorefps.fpsNoNpc", "needmorefps.fpsLowCrowd",
@@ -86,7 +85,7 @@ public class OptionsGUI extends Screen {
                 DataHolder::getLowCrowdFPS, DataHolder::getHighCrowdFPS, DataHolder::getHeavyLoadFPS};
         for (int i = 0; i < 5; i++) {
             final int idx = i;
-            this.fpsFields[i] = new IntFieldWidget(this.font, this.width / 2 - 100, 44 + i * 35, 200, 20,
+            this.fpsFields[i] = new EditBox(this.font, this.width / 2 - 100, 44 + i * 35, 200, 20,
                     Component.translatable(FPS_KEYS[i]));
             this.fpsFields[i].setMaxLength(6);
             this.fpsFields[i].setValue(String.valueOf(getters[i].getAsInt()));
@@ -144,7 +143,7 @@ public class OptionsGUI extends Screen {
         this.addRenderableWidget(this.cpuNameField);
         this.addRenderableWidget(this.gpuNameField);
         this.addRenderableWidget(this.thresholdSlider);
-        for (IntFieldWidget f : this.fpsFields) this.addRenderableWidget(f);
+        for (EditBox f : this.fpsFields) this.addRenderableWidget(f);
         this.addRenderableWidget(this.gpuVendorField);
         this.addRenderableWidget(this.gpuDriverField);
         this.addRenderableWidget(this.gpuBackendField);
@@ -187,7 +186,7 @@ public class OptionsGUI extends Screen {
         SpecSpoofClient.config.setOption("GPUBackend", this.gpuBackendField.getValue());
     }
 
-    private int parseOr(IntFieldWidget field, int fallback) {
+    private int parseOr(EditBox field, int fallback) {
         try {
             return Math.max(1, Integer.parseInt(field.getValue().trim()));
         } catch (Exception e) {

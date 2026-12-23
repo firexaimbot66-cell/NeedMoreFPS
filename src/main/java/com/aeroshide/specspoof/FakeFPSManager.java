@@ -211,8 +211,12 @@ public final class FakeFPSManager {
             double speed = mc.player.getDeltaMovement().length() * 20.0;
             double speedLoad = Math.max(0.0, Math.min(1.1, (speed - 8.0) / 38.0));
 
-            long chunkKey = (((long) mc.player.chunkPosition().x) << 32)
-                    ^ (mc.player.chunkPosition().z & 0xffffffffL);
+            // Chunk coords from block position (avoids ChunkPos field/method
+            // shape differences across 26.x versions).
+            int playerChunkX = (int) Math.floor(mc.player.getX() / 16.0);
+            int playerChunkZ = (int) Math.floor(mc.player.getZ() / 16.0);
+            long chunkKey = (((long) playerChunkX) << 32)
+                    ^ (playerChunkZ & 0xffffffffL);
             long now = System.nanoTime();
             if (lastChunkKey != Long.MIN_VALUE && chunkKey != lastChunkKey) {
                 double gap = Math.max(0.05, (now - lastChunkCrossNanos) / 1_000_000_000.0);
@@ -229,13 +233,21 @@ public final class FakeFPSManager {
             // Block entities in nearby chunks (chests, furnaces, signs...)
             double blockEntityLoad = 0.0;
             try {
-                int pcx = mc.player.chunkPosition().x;
-                int pcz = mc.player.chunkPosition().z;
+                // Reflection: getChunk/getBlockEntities shapes vary across
+                // 26.x; a rename must not break compilation of the sampler.
+                Method getChunk = mc.level.getClass().getMethod("getChunk", int.class, int.class);
                 int beCount = 0;
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
-                        beCount += mc.level.getChunk(pcx + dx, pcz + dz)
-                                .getBlockEntities().size();
+                        Object chunk = getChunk.invoke(mc.level, playerChunkX + dx, playerChunkZ + dz);
+                        if (chunk == null) continue;
+                        Object blockEntities = chunk.getClass()
+                                .getMethod("getBlockEntities").invoke(chunk);
+                        if (blockEntities instanceof java.util.Map<?, ?> map) {
+                            beCount += map.size();
+                        } else if (blockEntities instanceof java.util.Collection<?> col) {
+                            beCount += col.size();
+                        }
                     }
                 }
                 blockEntityLoad = Math.min(0.55, beCount / 900.0);
@@ -245,7 +257,8 @@ public final class FakeFPSManager {
             // Particles (best effort via reflection; API varies)
             double particleLoad = 0.0;
             try {
-                Object engine = mc.particleEngine;
+                // Reflection for the engine field too (name varies by version).
+                Object engine = mc.getClass().getField("particleEngine").get(mc);
                 for (String name : new String[]{"countParticles", "getParticleCount"}) {
                     try {
                         Method m = engine.getClass().getMethod(name);
@@ -261,7 +274,10 @@ public final class FakeFPSManager {
             // Render distance pressure
             double renderLoad = 0.0;
             try {
-                int rd = mc.options.renderDistance().get();
+                // Reflection: options/renderDistance accessor shape varies.
+                Object options = mc.getClass().getField("options").get(mc);
+                Object option = options.getClass().getMethod("renderDistance").invoke(options);
+                int rd = ((Number) option.getClass().getMethod("get").invoke(option)).intValue();
                 renderLoad = Math.max(0.0, Math.min(0.45, (rd - 8) / 40.0));
             } catch (Throwable ignored) {
             }

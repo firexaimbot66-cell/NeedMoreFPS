@@ -2,10 +2,10 @@ package com.aeroshide.specspoof.mixins.compat.sodiumextra;
 
 import com.aeroshide.specspoof.FakeFPSManager;
 import com.aeroshide.specspoof.compat.SodiumReflectionHelper;
-import me.flashyreese.mods.sodiumextra.client.FrameCounter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Deque;
 
-@Mixin(value = FrameCounter.class, remap = false)
+@Pseudo
+@Mixin(targets = "me.flashyreese.mods.sodiumextra.client.FrameCounter", remap = false)
 public class FrameCounterMixin {
     @Unique
     private static final Logger LOGGER = LogManager.getLogger("NeedMoreFPS/SodiumCompat");

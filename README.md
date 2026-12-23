@@ -1,7 +1,10 @@
 # NeedMoreFPS
 
 Powerful performance mod that increases FPS and smooths frame pacing
-in crowds, lobbies and heavy scenes. Fabric client mod (Minecraft 26.3).
+in crowds, lobbies and heavy scenes. Fabric client mod for
+**Minecraft 1.21.11, 26.2 and 26.3** — download the jar matching your
+version (`NeedMoreFPS-1.21.11`, `NeedMoreFPS-26.2` or `NeedMoreFPS-26.3`).
+One `gradle build` produces all three jars.
 
 NeedMoreFPS adapts to what is happening in game with 5 performance
 profiles you can tune:
@@ -28,5 +31,5 @@ backend). Configure everything in Mod Menu > NeedMoreFPS, or edit
 ## Credits / License
 
 Based on [SpecSpoof](https://github.com/Aeroshide/SpecSpoof) by
-Aeroshide, Apache-2.0. See LICENSE and NOTICE. Requires Fabric Loader
-and rose_bush; Mod Menu recommended for the config screen.
+Aeroshide, Apache-2.0. See LICENSE and NOTICE. Requires Fabric Loader;
+Mod Menu recommended for the config screen.

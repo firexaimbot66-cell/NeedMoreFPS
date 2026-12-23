@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "needmorefps",
+  "version": "${version}",
+  "name": "NeedMoreFPS",
+  "conflicts": { "specspoof": "*", "MoarFPS": "*" },
+  "description": "Powerful performance mod that increases FPS and smooths frame pacing in crowds, lobbies and heavy scenes. Custom F3 hardware info included.",
+  "authors": ["FIRE", "Aeroshide (original SpecSpoof)"],
+  "contact": {
+    "sources": "https://github.com/firexaimbot66-cell/NeedMoreFPS",
+    "homepage": "https://github.com/firexaimbot66-cell/NeedMoreFPS"
+  },
+  "license": "Apache-2.0",
+  "icon": "assets/needmorefps/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.aeroshide.specspoof.SpecSpoofClient"],
+    "modmenu": ["com.aeroshide.specspoof.config.ModMenuImpl"]
+  },
+  "mixins": ["needmorefps.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}"
+  }
+}

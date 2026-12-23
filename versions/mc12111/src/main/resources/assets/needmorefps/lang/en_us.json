@@ -1,0 +1,18 @@
+{
+  "needmorefps.configScreen": "NeedMoreFPS Options",
+  "needmorefps.cpu": "CPU Name",
+  "needmorefps.gpu": "GPU Name",
+  "needmorefps.fpsPeak": "Peak FPS (sky / empty area)",
+  "needmorefps.fpsNoNpc": "FPS - No NPCs Nearby",
+  "needmorefps.fpsLowCrowd": "FPS - Low Crowd",
+  "needmorefps.fpsHighCrowd": "FPS - High Crowd",
+  "needmorefps.fpsHeavy": "FPS - Heavy Load (chunk loading / fast flight)",
+  "needmorefps.fpsThres": "Performance Mode Above: %s FPS",
+  "needmorefps.gpuDriver": "GPU Driver",
+  "needmorefps.gpuVendor": "GPU Vendor",
+  "needmorefps.gpuBackend": "GPU Backend",
+  "needmorefps.save": "Save Changes",
+  "needmorefps.discard": "Discard",
+  "needmorefps.fraud": "Always On",
+  "needmorefps.honest": "Performance Off"
+}

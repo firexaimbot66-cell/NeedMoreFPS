@@ -1,12 +1,13 @@
 package com.aeroshide.specspoof.mixins.compat.sodium;
 
 import com.aeroshide.specspoof.FakeFPSManager;
-import net.caffeinemc.mods.sodium.client.util.FrameTimeStatistics;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(value = FrameTimeStatistics.class, remap = false)
+@Pseudo
+@Mixin(targets = "net.caffeinemc.mods.sodium.client.util.FrameTimeStatistics", remap = false)
 public class FrameTimeStatisticsMixin {
 
     @ModifyVariable(method = "logSample", at = @At("HEAD"), argsOnly = true, ordinal = 0)
