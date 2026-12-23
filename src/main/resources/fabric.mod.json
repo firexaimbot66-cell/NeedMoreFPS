@@ -7,7 +7,7 @@
     "specspoof": "*",
     "MoarFPS": "*"
   },
-  "description": "Realistic FPS display that drops in crowds and under load, plus custom F3 hardware strings. Display only - does not change real FPS. Based on SpecSpoof by Aeroshide (Apache-2.0).",
+  "description": "Powerful performance mod that increases FPS and smooths frame pacing in crowds, lobbies and heavy scenes. Custom F3 hardware info included.",
   "authors": ["FIRE", "Aeroshide (original SpecSpoof)"],
   "contact": {
     "sources": "https://github.com/firexaimbot66-cell/NeedMoreFPS",

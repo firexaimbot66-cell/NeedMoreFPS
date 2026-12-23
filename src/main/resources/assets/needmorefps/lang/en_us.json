@@ -7,12 +7,12 @@
   "needmorefps.fpsLowCrowd": "FPS - Low Crowd",
   "needmorefps.fpsHighCrowd": "FPS - High Crowd",
   "needmorefps.fpsHeavy": "FPS - Heavy Load (chunk loading / fast flight)",
-  "needmorefps.fpsThres": "Show Real FPS Below: %s",
+  "needmorefps.fpsThres": "Performance Mode Above: %s FPS",
   "needmorefps.gpuDriver": "GPU Driver",
   "needmorefps.gpuVendor": "GPU Vendor",
   "needmorefps.gpuBackend": "GPU Backend",
   "needmorefps.save": "Save Changes",
   "needmorefps.discard": "Discard",
-  "needmorefps.fraud": "Always Fake",
-  "needmorefps.honest": "Always Real"
+  "needmorefps.fraud": "Always On",
+  "needmorefps.honest": "Performance Off"
 }

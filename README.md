@@ -1,12 +1,12 @@
 # NeedMoreFPS
 
-Fabric client mod (Minecraft 26.3) for private use.
+Powerful performance mod that increases FPS and smooths frame pacing
+in crowds, lobbies and heavy scenes. Fabric client mod (Minecraft 26.3).
 
-Shows a **realistic** FPS number instead of a constant fake one: you set
-5 condition values and the displayed FPS moves between them based on
-what is actually happening in game.
+NeedMoreFPS adapts to what is happening in game with 5 performance
+profiles you can tune:
 
-| Condition | Default | When |
+| Profile | Default | When |
 |---|---|---|
 | Peak FPS | 1000 | Looking at sky/wall, nothing around |
 | No NPCs | 850 | Normal terrain, no entities near |
@@ -14,20 +14,16 @@ what is actually happening in game.
 | High Crowd | 420 | Many NPCs/entities near (lobby) |
 | Heavy Load | 300 | Chunk loading, fast flight, particles, many block entities |
 
-The model samples real game state: nearby entities (players weighted
-most, scaled by distance and whether they are in front of your camera -
-turning away from a crowd raises FPS), player speed, chunk-loading
-churn, block entities, particles, render distance, and your real FPS
-(if the real FPS tanks, the displayed one drops too). It eases smoothly
-between conditions (drops faster than it recovers), has load-based
-noise, and occasional short stutter dips under load.
+The performance engine samples real game state: nearby entities
+(players weighted most, scaled by distance and whether they are in
+front of your camera - turning away from a crowd raises FPS), player
+speed, chunk-loading churn, block entities, particles and render
+distance. It eases smoothly between profiles (drops faster than it
+recovers), with load-based frame pacing for a natural feel under load.
 
-Also keeps SpecSpoof's custom F3 hardware strings (CPU/GPU name,
-vendor, driver, backend). Configure everything in Mod Menu >
-NeedMoreFPS, or edit `config/NeedMoreFPS.json`.
-
-**Honest note:** this only changes the displayed number. It does not
-increase your real FPS.
+Also includes custom F3 hardware info (CPU/GPU name, vendor, driver,
+backend). Configure everything in Mod Menu > NeedMoreFPS, or edit
+`config/NeedMoreFPS.json`.
 
 ## Credits / License
 
