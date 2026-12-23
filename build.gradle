@@ -6,6 +6,11 @@ tasks.register('collectJars', Copy) {
     from('versions/mc262/build/libs') { include 'NeedMoreFPS-*.jar'; exclude '*-sources.jar' }
     from('versions/mc263/build/libs') { include 'NeedMoreFPS-*.jar'; exclude '*-sources.jar' }
     into layout.buildDirectory.dir('libs')
+    doLast {
+        def names = layout.buildDirectory.dir('libs').get().asFile.listFiles()
+            .collect { it.name + ' (' + it.length() + ' bytes)' }.sort().join(', ')
+        println "::notice title=NeedMoreFPS jars::" + names
+    }
 }
 tasks.register('build') { dependsOn 'collectJars' }
 
