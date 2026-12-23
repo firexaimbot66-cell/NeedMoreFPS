@@ -10,19 +10,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
 
 @Mixin(SystemSpecsDebugHudEntry.class)
 public class SystemSpecsMixin {
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void renderSpecs(DebugHudLines lines, World world, WorldChunk clientChunk, WorldChunk serverChunk, CallbackInfo ci) {
         try {
-            lines.addLinesToSection(SystemSpecsDebugHudEntry.SECTION_ID, List.of(
-                    "CPU: " + DataHolder.getDaCPUName(),
-                    "Display: " + DataHolder.getDaGPUName(),
-                    "Vendor: " + DataHolder.getDaGPUVendor(),
-                    "Driver: " + DataHolder.getDaGPUDriver(),
-                    "Backend: " + DataHolder.getDaGPUBackend()));
+            lines.addLine("CPU: " + DataHolder.getDaCPUName());
+            lines.addLine("Display: " + DataHolder.getDaGPUName());
+            lines.addLine("Vendor: " + DataHolder.getDaGPUVendor());
+            lines.addLine("Driver: " + DataHolder.getDaGPUDriver());
+            lines.addLine("Backend: " + DataHolder.getDaGPUBackend());
             ci.cancel();
         } catch (Throwable ignored) {
         }

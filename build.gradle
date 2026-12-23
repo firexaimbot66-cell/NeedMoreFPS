@@ -15,7 +15,7 @@ gradle.buildFinished { result ->
         def msgs = []
         def t = result.failure
         while (t != null && msgs.size() < 12) {
-            msgs << (t.class.simpleName + ': ' + String.valueOf(t.message).take(400))
+            msgs << (t.class.simpleName + ': ' + String.valueOf(t.message).take(3000))
             t = t.cause
         }
         println "::error title=NeedMoreFPS build failure::" + msgs.join(' | ').replace('\n', ' ')
