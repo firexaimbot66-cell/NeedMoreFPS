@@ -31,3 +31,14 @@ tasks.withType(JavaCompile).configureEach {
 }
 java { withSourcesJar() }
 jar { from("../../LICENSE") { rename { "LICENSE_NeedMoreFPS" } } }
+
+// 26.2 has no renderpearl package: swap in blaze3d variants of two files
+tasks.named('compileJava') {
+    source += files('src/main/java/com/aeroshide/specspoof/config/DataHolder.java',
+                    'src/main/java/com/aeroshide/specspoof/mixins/GpuDeviceMixin.java')
+    exclude { details ->
+        def p = details.file.path.replace('\\', '/')
+        p.endsWith('/src/main/java/com/aeroshide/specspoof/config/DataHolder.java') && !p.contains('/versions/') ||
+        p.endsWith('/src/main/java/com/aeroshide/specspoof/mixins/GpuDeviceMixin.java') && !p.contains('/versions/')
+    }
+}
