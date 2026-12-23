@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "needmorefps",
+  "version": "${version}",
+  "name": "NeedMoreFPS",
+  "conflicts": {
+    "specspoof": "*",
+    "MoarFPS": "*"
+  },
+  "description": "Realistic FPS display that drops in crowds and under load, plus custom F3 hardware strings. Display only - does not change real FPS. Based on SpecSpoof by Aeroshide (Apache-2.0).",
+  "authors": ["FIRE", "Aeroshide (original SpecSpoof)"],
+  "contact": {
+    "sources": "https://github.com/firexaimbot66-cell/NeedMoreFPS",
+    "homepage": "https://github.com/firexaimbot66-cell/NeedMoreFPS"
+  },
+  "license": "Apache-2.0",
+  "icon": "assets/needmorefps/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.aeroshide.specspoof.SpecSpoofClient"
+    ],
+    "modmenu": [
+      "com.aeroshide.specspoof.config.ModMenuImpl"
+    ]
+  },
+  "mixins": [
+    "needmorefps.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": ">=${minecraft_version}",
+    "rose_bush": ">=${roselib_version}"
+  }
+}

@@ -1,0 +1,10 @@
+NeedMoreFPS
+Copyright 2026 FIRE
+
+Based on SpecSpoof by Aeroshide (https://github.com/Aeroshide/SpecSpoof),
+used and modified under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+Changes from SpecSpoof: rebranded to NeedMoreFPS with a new icon and
+config, and the constant fake-FPS value replaced with a realistic
+load-based FPS display model (5 condition values).
