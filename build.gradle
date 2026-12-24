@@ -10,6 +10,16 @@ tasks.register('collectJars', Copy) {
         def names = layout.buildDirectory.dir('libs').get().asFile.listFiles()
             .collect { it.name + ' (' + it.length() + ' bytes)' }.sort().join(', ')
         println "::notice title=NeedMoreFPS jars::" + names
+        // Verify mixin config + refmap actually landed in each jar
+        layout.buildDirectory.dir('libs').get().asFile.listFiles().sort().each { f ->
+            def entries = []
+            new java.util.zip.ZipFile(f).withCloseable { z ->
+                z.entries().each { e ->
+                    if (e.name.contains('mixins') || e.name.contains('refmap') || e.name.endsWith('MinecraftClientMixin.class') || e.name.endsWith('FpsDebugHudEntryMixin.class')) entries << e.name
+                }
+            }
+            println "::notice title=NeedMoreFPS jar contents " + f.name + "::" + entries.sort().join(', ')
+        }
     }
 }
 tasks.register('build') { dependsOn 'collectJars' }

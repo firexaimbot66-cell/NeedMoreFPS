@@ -1,5 +1,6 @@
 package com.aeroshide.specspoof;
 
+import com.aeroshide.specspoof.config.DataHolder;
 import com.aeroshide.specspoof.config.NeedMoreConfig;
 import net.fabricmc.api.ClientModInitializer;
 import org.apache.logging.log4j.LogManager;
@@ -13,5 +14,17 @@ public class SpecSpoofClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        try {
+            DataHolder.fetchOptions();
+            FakeFPSManager.updateCache();
+        } catch (Throwable t) {
+            LOG.error("[NeedMoreFPS] Config init failed", t);
+        }
+        LOG.info("[NeedMoreFPS] Initialized. Peak=" + DataHolder.getPeakFPS()
+                + " NoNpc=" + DataHolder.getNoNpcFPS()
+                + " LowCrowd=" + DataHolder.getLowCrowdFPS()
+                + " HighCrowd=" + DataHolder.getHighCrowdFPS()
+                + " Heavy=" + DataHolder.getHeavyLoadFPS()
+                + " Threshold=" + DataHolder.getDisableFPSThreshold());
     }
 }

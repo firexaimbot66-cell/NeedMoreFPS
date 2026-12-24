@@ -80,14 +80,40 @@ public final class FakeFPSManager {
         return cachedFps <= 60 || actualFps < cachedThreshold;
     }
 
+    private static volatile int lastRealFps = -1;
+    private static volatile long lastComputeNanos = 0L;
+    private static int computeLogCount = 0;
+
     /** Main entry: returns the current realistic displayed FPS. */
     public static synchronized int getOrComputeFakeFps(int actualFps) {
+        lastRealFps = actualFps;
+        lastComputeNanos = System.nanoTime();
         if (disabled(actualFps)) {
+            if (computeLogCount < 3) {
+                computeLogCount++;
+                SpecSpoofClient.LOG.info("[NeedMoreFPS] FPS hook called but model OFF: real=" + actualFps
+                        + " peak=" + cachedFps + " threshold=" + cachedThreshold
+                        + " (raise slider / set Always On if this is not intended)");
+            }
             displayedFps = actualFps;
             return actualFps;
         }
         updateModel(actualFps);
-        return Math.max(1, (int) Math.round(displayedFps));
+        int out = Math.max(1, (int) Math.round(displayedFps));
+        if (computeLogCount < 3) {
+            computeLogCount++;
+            SpecSpoofClient.LOG.info("[NeedMoreFPS] FPS hook active: real=" + actualFps
+                    + " displayed=" + out + " load=" + String.format("%.2f", currentLoad)
+                    + " peak=" + fpsPeak + " threshold=" + cachedThreshold);
+        }
+        return out;
+    }
+
+    /** For HUD/F3 hooks that may read an already-modified getter value. */
+    public static synchronized int getDisplayedFpsForHud(int fallbackActualFps) {
+        int actual = (lastRealFps > 0 && System.nanoTime() - lastComputeNanos < 2_000_000_000L)
+                ? lastRealFps : fallbackActualFps;
+        return getOrComputeFakeFps(actual);
     }
 
     public static int computeFakeIntFps(int actualFps) {

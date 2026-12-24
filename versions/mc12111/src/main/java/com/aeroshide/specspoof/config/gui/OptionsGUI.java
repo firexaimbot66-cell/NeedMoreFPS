@@ -61,7 +61,7 @@ public class OptionsGUI extends Screen {
                 gpuNameField.setText(DataHolder.getRealGPUName()))
                 .dimensions(this.gpuNameField.getX() + 205, this.gpuNameField.getY(), 20, 20).build());
 
-        this.thresholdSlider = new SliderWidget(this.width / 2 - 100, 114, 200, 20,
+        this.thresholdSlider = new SliderWidget(this.width / 2 - 115, 114, 230, 20,
                 Text.translatable("needmorefps.fpsThres", getTextForSlider(DataHolder.getDisableFPSThreshold())),
                 (DataHolder.getDisableFPSThreshold() - 1.0) / 259.0) {
             @Override protected void updateMessage() {

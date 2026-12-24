@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.aeroshide.specspoof.mixins",
   "compatibilityLevel": "JAVA_21",
-  "client": ["MinecraftClientMixin", "SystemSpecsMixin"],
+  "client": ["MinecraftClientMixin", "SystemSpecsMixin", "FpsDebugHudEntryMixin"],
   "injectors": { "defaultRequire": 1 },
   "mixins": [
     "compat.sodium.FrameTimeStatisticsMixin",

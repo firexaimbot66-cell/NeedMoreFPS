@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
-version = '1.0.0'
+version = '1.0.1'
 group = 'com.aeroshide'
 base { archivesName = 'NeedMoreFPS-26.2' }
 repositories {
